@@ -41,10 +41,10 @@ define gui.hover_color = '#0099ff'
 ## 텍스트 버튼(text button)에 선택됐지만(selected) 포커스되지(focused) 않았을
 ## 때 사용됩니다. 버튼(button)은 현재 화면이거나 설정값인 경우 선택됨(selected)
 ## 이 됩니다.
-define gui.selected_color = '#555555'
+define gui.selected_color = '#b1b1b17f'
 
 ## 텍스트 버튼(text button)이 선택되지(selected) 않았을 때 사용됩니다.
-define gui.insensitive_color = '#7070707f'
+define gui.insensitive_color = '#b1b1b17f'
 
 ## 채워지지 않은 빈 막대(bar)에 사용됩니다. 이것은 바로 사용되지 않지만, 막대
 ## (bar) 이미지 파일이 재생성됐을 때 사용됩니다.

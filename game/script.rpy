@@ -1,18 +1,20 @@
 # 이 파일에 게임 스크립트를 입력합니다.
 
+init:
+    define now_room = ""
+
 init python:
     textbox = 0
 
 
 # image 문을 사용해 이미지를 정의합니다.
 # image eileen happy = "eileen_happy.png"
-image aud = "오드리.png"
+image aud = "에드.png"
 
 image ali normal = "char/앨리스-평소.png"
 image ali angry = "char/앨리스-짜증.png"
 image ali smile = "char/앨리스-웃음.png"
 image ali sad = "char/앨리스-걱정.png"
-
 
 # 배경 이미지
 image office = "bg/that_couch.jpg"
@@ -26,7 +28,12 @@ define ali = Character('앨리스', color="#c0488b")
 # 여기에서부터 게임이 시작합니다.
 label start:
 
-
+    menu:
+        "프롤로그 스킵":
+            jump chapter1
+        "프롤로그 진행":
+            pass
+    
     "...{w}...{w}..."
 
     # 허트만 소개 톤 완화 및 직무 설명 추가
@@ -93,8 +100,6 @@ label prologue:
     hur "(이 녀석 머리통에서 뭐가 나올지 궁금하군.)"
 
     hide aud with dissolve
-
-label memory_extraction:
     
     python:
         textbox = 0
@@ -129,6 +134,9 @@ label memory_extraction:
     stop music fadeout 0.5
     pause 2.0
 
+label chapter1:
+    $ now_room = "recording_room"
+
     scene recording_room with dissolve
 
     "허트만은 정신을 차리고 주변을 둘러보았다"
@@ -141,18 +149,15 @@ label memory_extraction:
     python:
         textbox = 0
     "허트만은 방 안을 살펴보기 시작했다."
-    hur "(문짝 하나 없군...{w}무슨 종이 더미들이 이렇게 많아?)"
-
-    "종이 더미 중 펜으로 휘갈겨진 글씨가 보였다."
-
-    python:
-        textbox = 1
-
-    "쪽지" "{color=#000}녹음기를 재생하면 기억 추출 장치의 디스크 1번 트랙이 틀어집니다."
 
 
+label recording_room:
+    call screen find
+
+
+        
+label after_find:
     python:
         textbox = 0
-    hur "(녹음기라니, 저기 앞에 있는 거 말하는 건가?)"
-
-    
+    $ have_to_go = now_room + "_result"    
+    jump expression have_to_go
